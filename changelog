@@ -1,3 +1,14 @@
+keel-odoo-19.0 (21) keel; urgency=medium
+
+  * Webmin answers only on the access network of the administrators
+    (handbook decision 0098, keel-core 0.1.5). The usage screen of
+    confconsole (/etc/confconsole/services.txt) no longer shows Webmin
+    on the public addresses. It names the access network and the
+    confconsole screen that adds a computer to it: Instance, Admin
+    access, as the screen of Core does. The other lines stay.
+
+ -- KeelLinux maintainers <admin@keellinux.org>  Thu, 03 Dec 2026 12:00:00 +0000
+
 keel-odoo-19.0 (20) keel; urgency=medium
 
   * A new build with the packages that apt PR 134 put in the suite trixie
