@@ -1,0 +1,18 @@
+# The upgrade checks of this application (handbook decisions 0090 item 2
+# and 0102). The format and the check are bin/keel-upgrade-checks of
+# Keel-Linux/.github. The runner of 0090 does the checks of
+# tests/commission.yaml first (contract: true), then these checks, on a
+# node from the published image, before and after the upgrade by apt.
+application: odoo
+mode: cloud_simple
+contract: true
+checks:
+- name: odoo
+  covers:
+  - site
+  - login
+  - write
+  - upload
+  run: python3 -I upgrade-checks.d/odoo_check.py
+  output: lines
+  timeout: 600
