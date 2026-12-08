@@ -1,3 +1,16 @@
+keel-odoo-19.0 (22) keel; urgency=medium
+
+  * A new build with the Keel packages of the image round of 2026-12-08
+    in the suite trixie of the Keel archive: keel 0.23.162, keel-web
+    0.4.5, confconsole 2.2.3+keel29, keel-overlay-anubis 0.1.2 and
+    keel-overlay-crowdsec 0.1.2. keel-web 0.4.5 answers the check address
+    of a pair, /.well-known/keel/primary, which the automatic failover of
+    names needs (handbook decision 0045). The ISO image has tkl-installer
+    0.1.2+keel7: the installer reboots after the eject of the live medium
+    (tkl-installer#8). No file of this repository changed.
+
+ -- KeelLinux maintainers <admin@keellinux.org>  Tue, 08 Dec 2026 18:00:00 +0000
+
 keel-odoo-19.0 (21) keel; urgency=medium
 
   * Webmin answers only on the access network of the administrators
