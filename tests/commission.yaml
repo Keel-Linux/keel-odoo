@@ -139,7 +139,10 @@ cloud:
     - {id: row-replicated, at: replica, run: 'sleep 5; runuser -u postgres -- psql -d postgres -Atc "SELECT v FROM kc_probe"', match: '^42$'}
     - {id: replica-in-recovery, at: replica, run: 'runuser -u postgres -- psql -d postgres -Atc "SELECT pg_is_in_recovery()"', match: '^t$'}
     - {id: files-follow, at: replica, run: 'k=$(cat /var/lib/keel/filesync/apikey); curl -s -H "X-API-Key: $k" http://127.0.0.1:8384/rest/config/folders', match: 'receiveonly'}
-    - {id: files-sent, at: primary, run: 'k=$(cat /var/lib/keel/filesync/apikey); curl -s -H "X-API-Key: $k" http://127.0.0.1:8384/rest/config/folders', match: 'sendonly'}
+    # the primary sends and receives since keel 0.23.143 (keel#383): an old
+    # primary gives back what the new primary lacks; the replica stays
+    # receiveonly (files-follow)
+    - {id: files-sent, at: primary, run: 'k=$(cat /var/lib/keel/filesync/apikey); curl -s -H "X-API-Key: $k" http://127.0.0.1:8384/rest/config/folders', match: '"type": "sendreceive"'}
     # Monit watches no unit of lnpp's check page: until keel-lnpp 19.0-9 the
     # manifest of lnpp named the page as a process, Odoo removes the page,
     # and Monit sent a critical alert on each node, then stopped the watch
