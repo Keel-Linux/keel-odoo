@@ -1,3 +1,21 @@
+keel-odoo-19.0 (23) keel; urgency=medium
+
+  * A new build with the Keel packages of the release round of 2026-12-17
+    in the suite trixie of the Keel archive: keel 0.23.179, confconsole
+    2.2.3+keel34, inithooks 2.3.6+keel44 and anubis 1.29.0-0+keel1. The
+    installer writes the full instance.yaml in every mode. In the simple
+    mode it asks for the Coraza, the CrowdSec and the Anubis overlays
+    (handbook decision 0106), and it does not ask for an overlay that the
+    appliance manifest refuses (refuses:). The Keel units use static users,
+    not DynamicUser, so they also start in an Incus container (keel issue
+    455). The first boot uses the console when the container has no tty1.
+    keel 0.23.179 stops the mail loop of a relay that refuses a recipient
+    (keel issue 463). The pool is stable-13: each member at the version of
+    Debian trixie and of the Keel archive on 2026-12-17. No file of this
+    repository changed.
+
+ -- KeelLinux maintainers <admin@keellinux.org>  Thu, 17 Dec 2026 18:00:00 +0000
+
 keel-odoo-19.0 (22) keel; urgency=medium
 
   * A new build with the Keel packages of the image round of 2026-12-08
