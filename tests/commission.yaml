@@ -136,7 +136,10 @@ cloud:
     # data (a MariaDB replica was not seeded, keel-lnmp BR1/BR2 2026-11-06)
     - {id: seeded, at: 'primary,replica', run: '{ runuser -u postgres -- psql -Atc "SELECT system_identifier FROM pg_control_system()"; runuser -u postgres -- psql -d odoo -Atc "SELECT login, create_date FROM res_users WHERE id = 2"; } | tr "\n" " "', same: true}
     - {id: row-written, at: primary, run: 'runuser -u postgres -- psql -v ON_ERROR_STOP=1 -d postgres -qc "CREATE TABLE IF NOT EXISTS kc_probe (v int); INSERT INTO kc_probe VALUES (42)"'}
-    - {id: row-replicated, at: replica, run: 'sleep 5; runuser -u postgres -- psql -d postgres -Atc "SELECT v FROM kc_probe"', match: '^42$'}
+    # the replica shows the row within 60 s: under the netem profile of the
+    # cloud passes (BR1-BR2 250 ms, 1 % loss) the lag was up to 7.5 s in 2 of
+    # 21 writes (round 2026-12-17), longer than a fixed sleep of 5 s
+    - {id: row-replicated, at: replica, run: 'for i in $(seq 60); do v=$(runuser -u postgres -- psql -d postgres -Atc "SELECT v FROM kc_probe" 2>/dev/null); [ "$v" = 42 ] && break; sleep 1; done; echo $v', match: '^42$'}
     - {id: replica-in-recovery, at: replica, run: 'runuser -u postgres -- psql -d postgres -Atc "SELECT pg_is_in_recovery()"', match: '^t$'}
     - {id: files-follow, at: replica, run: 'k=$(cat /var/lib/keel/filesync/apikey); curl -s -H "X-API-Key: $k" http://127.0.0.1:8384/rest/config/folders', match: 'receiveonly'}
     # the primary sends and receives since keel 0.23.143 (keel#383): an old
